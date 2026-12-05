@@ -259,8 +259,9 @@ let musicVolume = Number.isFinite(savedMusicVolume) && storedMusicVolume !== nul
 const audio = new Audio(`assets/music/${currentLanguage === "hi" ? "hindi" : "ab"}.mp3`);
 audio.preload = "auto";
 audio.loop = true;
-audio.volume = 0;
+audio.volume = musicVolume / 100;
 let musicFadeFrame = 0;
+let musicVolumeRevision = 0;
 let musicTransitioning = false;
 let musicAutoplayPending = false;
 let musicLanguage = currentLanguage;
@@ -408,13 +409,9 @@ function setMusicEnabled(enabled) {
 
   if (enabled) {
     if (audio.paused) startBackgroundMusic();
-    else fadeMusicTo(musicVolume / 100, 120);
   } else {
-    if (!musicTransitioning) {
-      fadeMusicTo(0, 320, () => {
-        if (!musicEnabled) audio.pause();
-      });
-    }
+    musicAutoplayPending = false;
+    audio.pause();
   }
 }
 
@@ -425,23 +422,27 @@ function updateVolumeControl() {
 }
 
 function setMusicVolume(value) {
-  musicVolume = Math.max(0, Math.min(100, Number(value)));
+  const sliderValue = Number(value);
+  if (!Number.isFinite(sliderValue)) return;
+
+  musicVolume = Math.max(0, Math.min(100, sliderValue));
   savePreference(MUSIC_VOLUME_KEY, String(musicVolume));
   updateVolumeControl();
-
-  if (!musicTransitioning && !audio.paused && musicEnabled) {
-    fadeMusicTo(musicVolume / 100, 120);
-  }
+  musicVolumeRevision += 1;
+  audio.volume = volumeSlider.value / 100;
 }
 
 function fadeMusicTo(targetVolume, duration, onComplete) {
   if (musicFadeFrame) window.cancelAnimationFrame(musicFadeFrame);
 
   const initialVolume = audio.volume;
+  const volumeRevision = musicVolumeRevision;
   const startTime = performance.now();
   const updateVolume = (time) => {
     const progress = Math.min((time - startTime) / duration, 1);
-    audio.volume = initialVolume + (targetVolume - initialVolume) * progress;
+    if (volumeRevision === musicVolumeRevision) {
+      audio.volume = initialVolume + (targetVolume - initialVolume) * progress;
+    }
 
     if (progress < 1) {
       musicFadeFrame = window.requestAnimationFrame(updateVolume);
@@ -458,8 +459,6 @@ function fadeMusicTo(targetVolume, duration, onComplete) {
 function startBackgroundMusic() {
   if (!musicEnabled || musicTransitioning || !audio.paused) return;
 
-  const targetVolume = musicVolume / 100;
-  audio.volume = targetVolume;
   const playback = audio.play();
   if (playback && typeof playback.then === "function") {
     playback.then(() => {
@@ -468,12 +467,9 @@ function startBackgroundMusic() {
         return;
       }
       musicAutoplayPending = false;
-      audio.volume = 0;
-      fadeMusicTo(targetVolume, 500);
     }).catch((error) => {
-      if (error.name === "NotAllowedError") {
+      if (error.name === "NotAllowedError" && musicEnabled && !musicTransitioning) {
         musicAutoplayPending = true;
-        audio.volume = 0;
         return;
       }
       console.error("The background music could not be played.", error);
@@ -482,7 +478,6 @@ function startBackgroundMusic() {
   }
 
   musicAutoplayPending = false;
-  fadeMusicTo(targetVolume, 500);
 }
 
 function changeMusicTrack(language) {
@@ -496,6 +491,7 @@ function changeMusicTrack(language) {
     audio.src = `assets/music/${language === "hi" ? "hindi" : "ab"}.mp3`;
     audio.load();
     audio.currentTime = 0;
+    audio.volume = volumeSlider.value / 100;
     musicTransitioning = false;
     if (musicEnabled) startBackgroundMusic();
   });
