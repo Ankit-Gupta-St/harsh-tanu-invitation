@@ -1,0 +1,430 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#081b3a">
+    <meta
+      name="description"
+      content="The beginning of a beautiful journey. Harsh Gupta and Tanu Gupta, 1 March 2027."
+    >
+    <title>Flight to Forever · Harsh &amp; Tanu</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Cormorant+Garamond:wght@400;500;600&family=Poppins:wght@300;400;500&display=swap"
+      rel="stylesheet"
+    >
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    >
+    <link rel="stylesheet" href="css/style.css">
+
+    <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/CustomEase.min.js"></script>
+    <script defer src="js/script.js"></script>
+  </head>
+  <body>
+    <main class="hero" id="home">
+      <div class="hero-background" aria-hidden="true">
+        <div class="ambient-glow ambient-glow--center"></div>
+        <div class="ambient-glow ambient-glow--horizon"></div>
+        <div class="atmosphere"></div>
+        <div class="vignette"></div>
+        <div class="particle-field"></div>
+        <div class="grain"></div>
+      </div>
+
+      <nav class="language-switch" data-i18n-aria="languageLabel">
+        <button class="language-option is-active translated" type="button" data-language="en" aria-pressed="true" data-i18n="languageEnglish" data-i18n-aria="languageEnglish"></button>
+        <span class="language-divider translated" aria-hidden="true" data-i18n="languageDivider"></span>
+        <button class="language-option translated" type="button" data-language="hi" aria-pressed="false" data-i18n="languageHindi" data-i18n-aria="languageHindi"></button>
+      </nav>
+
+      <button
+        class="music-button"
+        type="button"
+        aria-pressed="false"
+        data-i18n-aria="musicOff"
+      >
+        <span class="music-icon music-icon--off" aria-hidden="true"><i class="fa-solid fa-volume-xmark"></i></span>
+        <span class="music-icon music-icon--on" aria-hidden="true"><i class="fa-solid fa-music"></i></span>
+      </button>
+
+      <section class="hero-content" aria-labelledby="flight-heading">
+        <p class="eyebrow translated" id="flight-heading" data-i18n="heading"></p>
+
+        <div class="ornament ornament--top" aria-hidden="true">
+          <span class="ornament-dot"></span>
+          <span class="ornament-line"></span>
+          <span class="ornament-dot"></span>
+        </div>
+
+        <div class="names" data-i18n-aria="coupleNames">
+          <span class="name-glow" aria-hidden="true"></span>
+          <span class="name name--first translated" data-i18n="groom" aria-hidden="true"></span>
+          <span class="ampersand-wrap">
+            <span class="ampersand translated" data-i18n="ampersand"></span>
+          </span>
+          <span class="name name--second translated" data-i18n="bride" aria-hidden="true"></span>
+        </div>
+
+        <div class="ornament ornament--date" aria-hidden="true">
+          <span class="ornament-dot"></span>
+          <span class="ornament-line"></span>
+          <span class="ornament-dot"></span>
+        </div>
+
+        <p class="date translated" data-i18n="date"></p>
+
+        <div class="flight-route" role="img" data-i18n-aria="routeLabel">
+          <span class="airport airport--origin translated" data-i18n="origin"></span>
+          <div class="route-track" aria-hidden="true">
+            <svg class="route-svg" viewBox="0 0 1000 40" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+              <path class="route-base" d="M 36 20 H 964" />
+              <path class="route-progress" d="M 36 20 H 964" />
+              <path class="route-shimmer" d="M 36 20 H 964" />
+              <g class="route-plane-motion" transform="translate(36 20)">
+                <ellipse class="plane-glow" cx="0" cy="8" rx="30" ry="6" />
+                <g class="route-plane-art">
+                  <path class="plane-outline" vector-effect="non-scaling-stroke" d="M11 0 9-1.1 2-1.5-2-5-4-5-3-1.5-8-2-11-3.5-11-1-8 0-11 1-11 3.5-8 2-3 1.5-4 5-2 5 2 1.5 9 1.1Z" />
+                  <path class="plane-fold" vector-effect="non-scaling-stroke" d="M-8 0H9" />
+                </g>
+              </g>
+              <circle class="route-pulse" cx="964" cy="20" r="5" />
+            </svg>
+          </div>
+          <span class="airport airport--destination translated" data-i18n="destination"></span>
+        </div>
+      </section>
+    </main>
+
+    <section class="cinematic-intro" aria-label="Wedding invitation intro" aria-hidden="true">
+      <div class="intro-media">
+        <div class="intro-phone-frame">
+          <video
+            class="intro-video"
+            preload="auto"
+            playsinline
+            webkit-playsinline
+            muted
+            aria-label="Cinematic wedding invitation video"
+          >
+            <source src="assests/videos/intro.mp4" type="video/mp4">
+          </video>
+          <p class="intro-name-reveal" aria-live="polite"></p>
+        </div>
+      </div>
+
+      <button
+        class="intro-skip translated"
+        type="button"
+        data-i18n="introSkip"
+        data-i18n-aria="introSkip"
+      ></button>
+
+      <div class="invitation-endcard" aria-hidden="true">
+        <p class="invitation-kicker translated" data-i18n="invitation"></p>
+        <button
+          class="invitation-open translated"
+          type="button"
+          data-i18n="openInvitation"
+          data-i18n-aria="openInvitation"
+        ></button>
+      </div>
+    </section>
+
+    <nav
+      class="site-navigation"
+      aria-hidden="true"
+      aria-label="Website navigation"
+      data-i18n-aria="siteNavigation"
+      inert
+    >
+      <a class="site-brand" href="#quote" aria-label="Harsh and Tanu" data-i18n-aria="siteBrand">
+        H <span>&amp;</span> T
+      </a>
+      <div class="site-navigation-links">
+        <a class="translated" href="#invitation" data-i18n="navInvitation">Invitation</a>
+        <a class="translated" href="#events" data-i18n="navEvents">Events</a>
+        <a class="translated" href="#countdown" data-i18n="navCountdown">Countdown</a>
+        <a class="translated" href="#venue" data-i18n="navVenue">Venue</a>
+        <a class="translated" href="#gallery" data-i18n="navGallery">Gallery</a>
+        <a class="translated" href="#rsvp" data-i18n="navRsvp">RSVP</a>
+      </div>
+      <div class="site-navigation-actions">
+        <div class="site-navigation-controls" role="group" aria-label="Language and music controls" data-i18n-aria="navigationControls"></div>
+        <button
+          class="mobile-menu-toggle"
+          type="button"
+          aria-expanded="false"
+          aria-controls="mobile-navigation-panel"
+          data-i18n-aria="menuOpen"
+        >
+          <span class="mobile-menu-line" aria-hidden="true"></span>
+          <span class="mobile-menu-line" aria-hidden="true"></span>
+          <span class="mobile-menu-line" aria-hidden="true"></span>
+        </button>
+      </div>
+    </nav>
+
+    <nav
+      class="mobile-navigation-panel"
+      id="mobile-navigation-panel"
+      aria-hidden="true"
+      aria-label="Mobile navigation"
+      data-i18n-aria="mobileNavigation"
+      inert
+    >
+      <p class="mobile-navigation-heading translated" data-i18n="mobileMenuHeading">Explore the invitation</p>
+      <a class="translated" href="#invitation" data-i18n="navInvitation">Invitation</a>
+      <a class="translated" href="#events" data-i18n="navEvents">Events</a>
+      <a class="translated" href="#countdown" data-i18n="navCountdown">Countdown</a>
+      <a class="translated" href="#venue" data-i18n="navVenue">Venue</a>
+      <a class="translated" href="#gallery" data-i18n="navGallery">Gallery</a>
+      <a class="translated" href="#rsvp" data-i18n="navRsvp">RSVP</a>
+    </nav>
+
+    <div class="wedding-content" id="wedding-content" aria-hidden="true">
+      <div class="wedding-atmosphere" aria-hidden="true">
+        <div class="wedding-clouds"></div>
+        <div class="wedding-particles"></div>
+      </div>
+
+      <section class="wedding-section quote-section" id="quote" aria-labelledby="quote-heading">
+        <div class="section-shell quote-shell">
+          <p class="section-eyebrow translated" data-i18n="quoteEyebrow" data-reveal>A JOURNEY OF TWO HEARTS</p>
+          <span class="section-ornament" aria-hidden="true" data-reveal></span>
+          <h1 class="quote-heading" id="quote-heading" tabindex="-1" data-reveal>
+            <span class="translated" data-i18n="quoteHeadingFirst">A day to remember,</span><br>
+            <span class="translated" data-i18n="quoteHeadingSecond">a love to celebrate.</span>
+          </h1>
+          <p class="quote-copy translated" data-i18n="quoteCopy" data-reveal>
+            With the blessings of our families, we invite you to join us as we begin
+            our life together. Your love, blessings, and presence will make this
+            celebration complete.
+          </p>
+          <p class="quote-signature" data-reveal>Harsh <span>&amp;</span> Tanu</p>
+        </div>
+      </section>
+
+      <section class="wedding-section invitation-section" id="invitation" aria-labelledby="invitation-heading">
+        <div class="section-shell invitation-shell">
+          <p class="section-eyebrow translated" data-i18n="invitationEyebrow" data-reveal>WITH THE BLESSINGS OF OUR FAMILIES</p>
+          <h2 class="section-heading invitation-heading translated" id="invitation-heading" data-i18n="invitationHeading" data-reveal>
+            Together, we begin
+          </h2>
+          <p class="invitation-names" data-reveal>
+            <span class="invitation-name">Harsh Gupta</span>
+            <span class="invitation-ampersand">&amp;</span>
+            <span class="invitation-name">Tanu Gupta</span>
+          </p>
+          <span class="section-ornament" aria-hidden="true" data-reveal></span>
+          <p class="invitation-detail" data-reveal>
+            <span class="translated" data-i18n="invitationDetailFirst">You are cordially invited to</span><br>
+            <span class="translated" data-i18n="invitationDetailSecond">our wedding ceremony.</span>
+          </p>
+          <p class="invitation-date" data-reveal>
+            <time class="translated" data-i18n="weddingDate" datetime="2027-03-01">Monday, 1 March 2027</time>
+            <span class="invitation-date-divider" aria-hidden="true">•</span>
+            <time class="translated" data-i18n="weddingTime" datetime="19:00">7:00 PM</time>
+          </p>
+          <p class="invitation-venue" data-reveal>
+            <span class="invitation-venue-name">Mangalam Green Resort</span><br>
+            <span class="translated" data-i18n="invitationVenueLocation">Mathura, Uttar Pradesh</span>
+          </p>
+        </div>
+      </section>
+
+      <section class="wedding-section events-section" id="events" aria-labelledby="events-heading">
+        <div class="section-shell">
+          <p class="section-eyebrow translated" data-i18n="eventsEyebrow" data-reveal>THE CELEBRATIONS</p>
+          <h2 class="section-heading translated" id="events-heading" data-i18n="eventsHeading" data-reveal>
+            A few beautiful moments
+          </h2>
+          <div class="event-grid">
+            <article class="event-card" data-reveal>
+              <span class="event-index" aria-hidden="true">01</span>
+              <p class="event-label translated" data-i18n="preWeddingLabel">Pre-wedding celebration</p>
+              <h3 class="translated" data-i18n="haldi">Haldi</h3>
+              <p class="event-date">
+                <time class="translated" data-i18n="haldiDate" datetime="2027-02-28">28 February 2027</time>
+                <span>·</span>
+                <time class="translated" data-i18n="haldiTime">10:00 AM</time>
+              </p>
+              <p class="event-location translated" data-i18n="familyResidence">Family Residence</p>
+            </article>
+            <article class="event-card" data-reveal>
+              <span class="event-index" aria-hidden="true">02</span>
+              <p class="event-label translated" data-i18n="preWeddingLabel">Pre-wedding celebration</p>
+              <h3 class="translated" data-i18n="mehendi">Mehendi</h3>
+              <p class="event-date">
+                <time class="translated" data-i18n="mehendiDate" datetime="2027-02-28">28 February 2027</time>
+                <span>·</span>
+                <time class="translated" data-i18n="mehendiTime">4:00 PM</time>
+              </p>
+              <p class="event-location translated" data-i18n="gardenCourtyard">The Garden Courtyard</p>
+            </article>
+            <article class="event-card event-card--featured" data-reveal>
+              <span class="event-index" aria-hidden="true">03</span>
+              <p class="event-label translated" data-i18n="weddingEventLabel">The wedding celebration</p>
+              <h3 class="translated" data-i18n="weddingCeremony">Wedding Ceremony</h3>
+              <p class="event-date">
+                <time class="translated" data-i18n="ceremonyDate" datetime="2027-03-01">1 March 2027</time>
+                <span>·</span>
+                <time class="translated" data-i18n="ceremonyTime">7:00 PM</time>
+              </p>
+              <p class="event-location">
+                Mangalam Green Resort<br>
+                <span class="translated" data-i18n="invitationVenueLocation">Mathura, Uttar Pradesh</span>
+              </p>
+            </article>
+            <article class="event-card" data-reveal data-content-status="placeholder">
+              <span class="event-index" aria-hidden="true">04</span>
+              <p class="event-label translated" data-i18n="receptionEventLabel">An evening together</p>
+              <h3 class="translated" data-i18n="reception">Reception</h3>
+              <p class="event-date translated" data-i18n="receptionTiming">Following the Wedding Ceremony</p>
+              <p class="event-location">
+                Mangalam Green Resort, <span class="translated" data-i18n="mathura">Mathura</span>
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="wedding-section countdown-section" id="countdown" aria-labelledby="countdown-heading">
+        <div class="section-shell countdown-shell">
+          <p class="section-eyebrow translated" data-i18n="countdownEyebrow" data-reveal>THE JOURNEY BEGINS</p>
+          <h2 class="section-heading translated" id="countdown-heading" data-i18n="countdownHeading" data-reveal>
+            Until we say “I do”
+          </h2>
+          <div class="countdown-grid" aria-live="off" data-reveal>
+            <div class="countdown-unit"><span class="countdown-value" data-countdown="days">—</span><span class="countdown-label translated" data-i18n="days">Days</span></div>
+            <div class="countdown-unit"><span class="countdown-value" data-countdown="hours">—</span><span class="countdown-label translated" data-i18n="hours">Hours</span></div>
+            <div class="countdown-unit"><span class="countdown-value" data-countdown="minutes">—</span><span class="countdown-label translated" data-i18n="minutes">Minutes</span></div>
+            <div class="countdown-unit"><span class="countdown-value" data-countdown="seconds">—</span><span class="countdown-label translated" data-i18n="seconds">Seconds</span></div>
+          </div>
+          <p class="countdown-caption" data-reveal>
+            <time class="translated" data-i18n="countdownMoment">1 March 2027 · 7:00 PM</time>
+            <span>·</span> <span class="translated" data-i18n="countdownLocation">Mathura, India</span>
+          </p>
+        </div>
+      </section>
+
+      <section class="wedding-section venue-section" id="venue" aria-labelledby="venue-heading">
+        <div class="section-shell venue-shell">
+          <div class="venue-copy">
+            <p class="section-eyebrow translated" data-i18n="venueEyebrow" data-reveal>THE DESTINATION</p>
+            <h2 class="section-heading" id="venue-heading" data-reveal>
+              <span class="translated" data-i18n="venueHeadingFirst">A place to gather,</span><br>
+              <span class="translated" data-i18n="venueHeadingSecond">a moment to remember.</span>
+            </h2>
+            <p class="venue-name" data-reveal>Mangalam Green Resort</p>
+            <p class="venue-address translated" data-i18n="invitationVenueLocation" data-reveal>Mathura, Uttar Pradesh</p>
+            <a
+              class="directions-link"
+              href="https://www.google.com/maps/search/?api=1&amp;query=Mangalam+Green+Resort%2C+Mathura%2C+Uttar+Pradesh"
+              target="_blank"
+              rel="noopener noreferrer"
+              data-reveal
+            >
+              <span class="translated" data-i18n="getDirections">Get directions</span>
+              <span aria-hidden="true">↗</span>
+            </a>
+          </div>
+          <div class="venue-map" data-reveal>
+            <iframe
+              title="Map showing Mangalam Green Resort in Mathura, Uttar Pradesh"
+              data-i18n-title="mapTitle"
+              src="https://maps.google.com/maps?q=Mangalam%20Green%20Resort%2C%20Mathura%2C%20Uttar%20Pradesh&amp;output=embed"
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+              allowfullscreen
+            ></iframe>
+          </div>
+        </div>
+      </section>
+
+      <section class="wedding-section gallery-section" id="gallery" aria-labelledby="gallery-heading">
+        <div class="section-shell">
+          <p class="section-eyebrow translated" data-i18n="galleryEyebrow" data-reveal>THE SETTING</p>
+          <h2 class="section-heading translated" id="gallery-heading" data-i18n="galleryHeading" data-reveal>
+            A glimpse of our celebration
+          </h2>
+          <div class="gallery-grid">
+            <figure class="gallery-card gallery-card--tall" data-reveal>
+              <img src="assests/images/royal-entrance.jpg" alt="The elegant entrance at Mangalam Green Resort" data-i18n-alt="galleryEntranceAlt" loading="lazy" decoding="async" data-parallax>
+              <figcaption>
+                <span class="gallery-caption-desktop translated" data-i18n="galleryEntranceCaption">Welcome to Mangalam</span>
+                <span class="gallery-caption-mobile translated" data-i18n="galleryMobileEntrance">Royal Entrance</span>
+              </figcaption>
+            </figure>
+            <figure class="gallery-card" data-reveal>
+              <img src="assests/images/grand-wedding-hall.png" alt="Grand wedding hall prepared for a celebration" data-i18n-alt="galleryHallAlt" loading="lazy" decoding="async" data-parallax>
+              <figcaption>
+                <span class="gallery-caption-desktop translated" data-i18n="galleryHallCaption">A night to remember</span>
+                <span class="gallery-caption-mobile translated" data-i18n="galleryMobileHall">Grand Wedding Hall</span>
+              </figcaption>
+            </figure>
+            <figure class="gallery-card" data-reveal>
+              <img src="assests/images/mangalam-green-resort.png" alt="Green gardens at Mangalam Green Resort" data-i18n-alt="galleryGardenAlt" loading="lazy" decoding="async" data-parallax>
+              <figcaption>
+                <span class="gallery-caption-desktop translated" data-i18n="galleryGardenCaption">Among the gardens</span>
+                <span class="gallery-caption-mobile translated" data-i18n="galleryMobileResort">Mangalam Green Resort</span>
+              </figcaption>
+            </figure>
+            <figure class="gallery-card" data-reveal>
+              <img src="assests/images/outdoor-lawn-dining.png" alt="Outdoor dining beneath the evening sky" data-i18n-alt="galleryDiningAlt" loading="lazy" decoding="async" data-parallax>
+              <figcaption>
+                <span class="gallery-caption-desktop translated" data-i18n="galleryDiningCaption">An evening outdoors</span>
+                <span class="gallery-caption-mobile translated" data-i18n="galleryMobileOutdoor">Outdoor Lawn &amp; Dining</span>
+              </figcaption>
+            </figure>
+            <figure class="gallery-card gallery-card--wide" data-reveal>
+              <img src="assests/images/dining-area.png" alt="An intimate dining space set for guests" data-i18n-alt="galleryTableAlt" loading="lazy" decoding="async" data-parallax>
+              <figcaption>
+                <span class="gallery-caption-desktop translated" data-i18n="galleryTableCaption">Gather around the table</span>
+                <span class="gallery-caption-mobile translated" data-i18n="galleryMobileDiningArea">Dining Area</span>
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <section class="wedding-section rsvp-section" id="rsvp" aria-labelledby="rsvp-heading">
+        <div class="section-shell rsvp-shell">
+          <p class="section-eyebrow translated" data-i18n="rsvpEyebrow" data-reveal>A NOTE FOR OUR GUESTS</p>
+          <span class="rsvp-divider" aria-hidden="true" data-reveal>
+            <span></span>
+            <i class="fa-solid fa-envelope-open"></i>
+            <span></span>
+          </span>
+          <h2 class="section-heading translated" id="rsvp-heading" data-i18n="rsvpHeading" data-reveal>
+            We hope you can join us
+          </h2>
+          <p class="rsvp-copy translated" data-i18n="rsvpCopy" data-reveal>
+            Your presence will make our celebration complete. Kindly confirm your
+            plans with the family.
+          </p>
+        </div>
+      </section>
+
+      <section class="wedding-section thank-you-section" id="thank-you" aria-labelledby="thank-you-heading">
+        <div class="section-shell thank-you-shell">
+          <p class="section-eyebrow translated" data-i18n="thankYouEyebrow" data-reveal>UNTIL OUR PATHS MEET</p>
+          <h2 class="thank-you-heading translated" id="thank-you-heading" data-i18n="thankYouHeading" data-reveal>
+            Thank you for being part of our journey.
+          </h2>
+          <p class="thank-you-names" data-reveal>Harsh <span>&amp;</span> Tanu</p>
+          <p class="thank-you-date" data-reveal>01 <span>·</span> 03 <span>·</span> 2027</p>
+          <a class="back-to-top" href="#quote" data-reveal>
+            <span class="translated" data-i18n="backToTop">Return to the beginning</span>
+            <span aria-hidden="true">↑</span>
+          </a>
+        </div>
+      </section>
+    </div>
+  </body>
+</html>
