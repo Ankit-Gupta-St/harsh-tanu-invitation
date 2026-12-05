@@ -43,15 +43,31 @@
         <button class="language-option translated" type="button" data-language="hi" aria-pressed="false" data-i18n="languageHindi" data-i18n-aria="languageHindi"></button>
       </nav>
 
-      <button
-        class="music-button"
-        type="button"
-        aria-pressed="false"
-        data-i18n-aria="musicOff"
-      >
-        <span class="music-icon music-icon--off" aria-hidden="true"><i class="fa-solid fa-volume-xmark"></i></span>
-        <span class="music-icon music-icon--on" aria-hidden="true"><i class="fa-solid fa-music"></i></span>
-      </button>
+      <div class="music-controls">
+        <button
+          class="music-button"
+          type="button"
+          aria-pressed="false"
+          data-i18n-aria="musicOff"
+        >
+          <span class="music-icon music-icon--off" aria-hidden="true"><i class="fa-solid fa-volume-xmark"></i></span>
+          <span class="music-icon music-icon--on" aria-hidden="true"><i class="fa-solid fa-music"></i></span>
+        </button>
+        <label class="volume-control">
+          <span class="volume-label translated" data-i18n="musicVolume"></span>
+          <input
+            class="volume-slider"
+            id="music-volume"
+            type="range"
+            min="0"
+            max="100"
+            step="1"
+            value="39"
+            data-i18n-aria="musicVolume"
+          >
+          <output class="volume-value" for="music-volume">39%</output>
+        </label>
+      </div>
 
       <section class="hero-content" aria-labelledby="flight-heading">
         <p class="eyebrow translated" id="flight-heading" data-i18n="heading"></p>
@@ -355,35 +371,35 @@
           </h2>
           <div class="gallery-grid">
             <figure class="gallery-card gallery-card--tall" data-reveal>
-              <img src="assests/images/royal-entrance.jpg" alt="The elegant entrance at Mangalam Green Resort" data-i18n-alt="galleryEntranceAlt" loading="lazy" decoding="async" data-parallax>
+              <img src="assests/images/royal-entrance.jpg" alt="The elegant entrance at Mangalam Green Resort" data-i18n-alt="galleryEntranceAlt" loading="lazy" decoding="async" data-parallax role="button" tabindex="0" aria-haspopup="dialog" aria-controls="gallery-lightbox">
               <figcaption>
                 <span class="gallery-caption-desktop translated" data-i18n="galleryEntranceCaption">Welcome to Mangalam</span>
                 <span class="gallery-caption-mobile translated" data-i18n="galleryMobileEntrance">Royal Entrance</span>
               </figcaption>
             </figure>
             <figure class="gallery-card" data-reveal>
-              <img src="assests/images/grand-wedding-hall.png" alt="Grand wedding hall prepared for a celebration" data-i18n-alt="galleryHallAlt" loading="lazy" decoding="async" data-parallax>
+              <img src="assests/images/grand-wedding-hall.png" alt="Grand wedding hall prepared for a celebration" data-i18n-alt="galleryHallAlt" loading="lazy" decoding="async" data-parallax role="button" tabindex="0" aria-haspopup="dialog" aria-controls="gallery-lightbox">
               <figcaption>
                 <span class="gallery-caption-desktop translated" data-i18n="galleryHallCaption">A night to remember</span>
                 <span class="gallery-caption-mobile translated" data-i18n="galleryMobileHall">Grand Wedding Hall</span>
               </figcaption>
             </figure>
             <figure class="gallery-card" data-reveal>
-              <img src="assests/images/mangalam-green-resort.png" alt="Green gardens at Mangalam Green Resort" data-i18n-alt="galleryGardenAlt" loading="lazy" decoding="async" data-parallax>
+              <img src="assests/images/mangalam-green-resort.png" alt="Green gardens at Mangalam Green Resort" data-i18n-alt="galleryGardenAlt" loading="lazy" decoding="async" data-parallax role="button" tabindex="0" aria-haspopup="dialog" aria-controls="gallery-lightbox">
               <figcaption>
                 <span class="gallery-caption-desktop translated" data-i18n="galleryGardenCaption">Among the gardens</span>
                 <span class="gallery-caption-mobile translated" data-i18n="galleryMobileResort">Mangalam Green Resort</span>
               </figcaption>
             </figure>
             <figure class="gallery-card" data-reveal>
-              <img src="assests/images/outdoor-lawn-dining.png" alt="Outdoor dining beneath the evening sky" data-i18n-alt="galleryDiningAlt" loading="lazy" decoding="async" data-parallax>
+              <img src="assests/images/outdoor-lawn-dining.png" alt="Outdoor dining beneath the evening sky" data-i18n-alt="galleryDiningAlt" loading="lazy" decoding="async" data-parallax role="button" tabindex="0" aria-haspopup="dialog" aria-controls="gallery-lightbox">
               <figcaption>
                 <span class="gallery-caption-desktop translated" data-i18n="galleryDiningCaption">An evening outdoors</span>
                 <span class="gallery-caption-mobile translated" data-i18n="galleryMobileOutdoor">Outdoor Lawn &amp; Dining</span>
               </figcaption>
             </figure>
             <figure class="gallery-card gallery-card--wide" data-reveal>
-              <img src="assests/images/dining-area.png" alt="An intimate dining space set for guests" data-i18n-alt="galleryTableAlt" loading="lazy" decoding="async" data-parallax>
+              <img src="assests/images/dining-area.png" alt="An intimate dining space set for guests" data-i18n-alt="galleryTableAlt" loading="lazy" decoding="async" data-parallax role="button" tabindex="0" aria-haspopup="dialog" aria-controls="gallery-lightbox">
               <figcaption>
                 <span class="gallery-caption-desktop translated" data-i18n="galleryTableCaption">Gather around the table</span>
                 <span class="gallery-caption-mobile translated" data-i18n="galleryMobileDiningArea">Dining Area</span>
@@ -426,5 +442,21 @@
         </div>
       </section>
     </div>
+
+    <dialog class="gallery-lightbox" id="gallery-lightbox" aria-label="Gallery image viewer">
+      <button class="gallery-lightbox__close" type="button" aria-label="Close image viewer">
+        <span aria-hidden="true">&times;</span>
+      </button>
+      <button class="gallery-lightbox__navigation gallery-lightbox__navigation--previous" type="button" aria-label="Previous image">
+        <span aria-hidden="true">&lsaquo;</span>
+      </button>
+      <figure class="gallery-lightbox__frame">
+        <img class="gallery-lightbox__image" alt="">
+        <figcaption class="gallery-lightbox__status" aria-live="polite"></figcaption>
+      </figure>
+      <button class="gallery-lightbox__navigation gallery-lightbox__navigation--next" type="button" aria-label="Next image">
+        <span aria-hidden="true">&rsaquo;</span>
+      </button>
+    </dialog>
   </body>
 </html>
