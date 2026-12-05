@@ -17,6 +17,7 @@ const translations = {
     languageHindi: "🇮🇳 हिन्दी",
     musicOff: "Play the wedding music",
     musicOn: "Pause the wedding music",
+    musicVolume: "Music volume",
     introSkip: "Skip intro",
     countdownLocation: "Mathura, India",
     mathura: "Mathura",
@@ -116,13 +117,14 @@ const translations = {
     languageHindi: "🇮🇳 हिन्दी",
     musicOff: "संगीत चलाएं",
     musicOn: "संगीत रोकें",
+    musicVolume: "संगीत की आवाज़",
     introSkip: "इंट्रो छोड़ें",
     countdownLocation: "मथुरा, भारत",
     mathura: "मथुरा",
     haldi: "हल्दी",
     mehendi: "मेहंदी",
     invitation: "निमंत्रण",
-    openInvitation: "निमंत्रण खोलें",
+    openInvitation: "Click to open invitation",
     siteNavigation: "मुख्य नेविगेशन",
     siteBrand: "Harsh and Tanu",
     navigationControls: "भाषा और संगीत नियंत्रण",
@@ -203,6 +205,7 @@ const translations = {
 
 const LANGUAGE_KEY = "flight-to-forever-language";
 const MUSIC_KEY = "flight-to-forever-music";
+const MUSIC_VOLUME_KEY = "flight-to-forever-volume";
 const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 const hero = document.querySelector(".hero");
 const heroBackground = document.querySelector(".hero-background");
@@ -223,6 +226,9 @@ const mobileMenuToggle = document.querySelector(".mobile-menu-toggle");
 const mobileNavigationPanel = document.querySelector(".mobile-navigation-panel");
 const languageButtons = [...document.querySelectorAll(".language-option")];
 const musicButton = document.querySelector(".music-button");
+const musicControls = document.querySelector(".music-controls");
+const volumeSlider = document.querySelector(".volume-slider");
+const volumeValue = document.querySelector(".volume-value");
 const translatedElements = [...document.querySelectorAll(".translated")];
 const route = {
   origin: document.querySelector(".airport--origin"),
@@ -245,11 +251,19 @@ route.base.style.strokeDashoffset = String(route.pathLength);
 
 let currentLanguage = getStoredValue(LANGUAGE_KEY) === "hi" ? "hi" : "en";
 let musicEnabled = getStoredValue(MUSIC_KEY) !== "off";
-const audio = new Audio("assets/music/ab.mp3");
+const storedMusicVolume = getStoredValue(MUSIC_VOLUME_KEY);
+const savedMusicVolume = Number(storedMusicVolume);
+let musicVolume = Number.isFinite(savedMusicVolume) && storedMusicVolume !== null
+  ? Math.max(0, Math.min(100, savedMusicVolume))
+  : 39;
+const audio = new Audio(`assets/music/${currentLanguage === "hi" ? "hindi" : "ab"}.mp3`);
 audio.preload = "auto";
 audio.loop = true;
 audio.volume = 0;
 let musicFadeFrame = 0;
+let musicTransitioning = false;
+let musicAutoplayPending = false;
+let musicLanguage = currentLanguage;
 let languageTransition = null;
 let mobileMenuOpen = false;
 let globalNavigationShown = false;
@@ -299,8 +313,10 @@ window.addEventListener("resize", () => {
 }, { passive: true });
 
 function applyLanguage(language, animate) {
+  const languageChanged = language !== currentLanguage;
   currentLanguage = language;
   savePreference(LANGUAGE_KEY, language);
+  if (languageChanged) changeMusicTrack(language);
   document.documentElement.lang = language;
   languageButtons.forEach((button) => {
     const active = button.dataset.language === language;
@@ -391,11 +407,30 @@ function setMusicEnabled(enabled) {
   savePreference(MUSIC_KEY, enabled ? "on" : "off");
 
   if (enabled) {
-    startBackgroundMusic();
+    if (audio.paused) startBackgroundMusic();
+    else fadeMusicTo(musicVolume / 100, 120);
   } else {
-    fadeMusicTo(0, 320, () => {
-      if (!musicEnabled) audio.pause();
-    });
+    if (!musicTransitioning) {
+      fadeMusicTo(0, 320, () => {
+        if (!musicEnabled) audio.pause();
+      });
+    }
+  }
+}
+
+function updateVolumeControl() {
+  volumeSlider.value = String(musicVolume);
+  volumeValue.value = `${musicVolume}%`;
+  volumeValue.textContent = `${musicVolume}%`;
+}
+
+function setMusicVolume(value) {
+  musicVolume = Math.max(0, Math.min(100, Number(value)));
+  savePreference(MUSIC_VOLUME_KEY, String(musicVolume));
+  updateVolumeControl();
+
+  if (!musicTransitioning && !audio.paused && musicEnabled) {
+    fadeMusicTo(musicVolume / 100, 120);
   }
 }
 
@@ -421,19 +456,24 @@ function fadeMusicTo(targetVolume, duration, onComplete) {
 }
 
 function startBackgroundMusic() {
+  if (!musicEnabled || musicTransitioning || !audio.paused) return;
+
+  const targetVolume = musicVolume / 100;
+  audio.volume = targetVolume;
   const playback = audio.play();
   if (playback && typeof playback.then === "function") {
     playback.then(() => {
-      if (!musicEnabled) {
+      if (!musicEnabled || musicTransitioning) {
         audio.pause();
         return;
       }
-      fadeMusicTo(0.39, 800);
+      musicAutoplayPending = false;
+      audio.volume = 0;
+      fadeMusicTo(targetVolume, 500);
     }).catch((error) => {
       if (error.name === "NotAllowedError") {
-        musicEnabled = false;
-        musicButton.setAttribute("aria-pressed", "false");
-        musicButton.setAttribute("aria-label", translations[currentLanguage].musicOff);
+        musicAutoplayPending = true;
+        audio.volume = 0;
         return;
       }
       console.error("The background music could not be played.", error);
@@ -441,7 +481,24 @@ function startBackgroundMusic() {
     return;
   }
 
-  fadeMusicTo(0.39, 800);
+  musicAutoplayPending = false;
+  fadeMusicTo(targetVolume, 500);
+}
+
+function changeMusicTrack(language) {
+  if (language === musicLanguage && !musicTransitioning) return;
+
+  musicTransitioning = true;
+  fadeMusicTo(0, 500, () => {
+    audio.pause();
+    audio.currentTime = 0;
+    musicLanguage = language;
+    audio.src = `assets/music/${language === "hi" ? "hindi" : "ab"}.mp3`;
+    audio.load();
+    audio.currentTime = 0;
+    musicTransitioning = false;
+    if (musicEnabled) startBackgroundMusic();
+  });
 }
 
 audio.addEventListener("error", () => {
@@ -449,6 +506,13 @@ audio.addEventListener("error", () => {
 });
 
 musicButton.addEventListener("click", () => setMusicEnabled(!musicEnabled));
+volumeSlider.addEventListener("input", () => setMusicVolume(volumeSlider.value));
+window.addEventListener("pointerdown", (event) => {
+  if (musicAutoplayPending && !event.target.closest(".music-button")) startBackgroundMusic();
+}, true);
+window.addEventListener("keydown", (event) => {
+  if (musicAutoplayPending && !event.target.closest(".music-button")) startBackgroundMusic();
+}, true);
 
 function createParticles() {
   const field = document.querySelector(".particle-field");
@@ -599,7 +663,7 @@ let introEndTimeline = null;
 function showGlobalNavigation() {
   if (globalNavigationShown) return;
   globalNavigationShown = true;
-  navigationControls.append(languageSwitch, musicButton);
+  navigationControls.append(languageSwitch, musicControls);
   siteNavigation.inert = false;
   siteNavigation.setAttribute("aria-hidden", "false");
   siteNavigation.classList.add("is-visible");
@@ -1054,6 +1118,152 @@ function initializeWeddingReveals() {
   revealItems.forEach((item) => observer.observe(item));
 }
 
+function initializeGalleryLightbox() {
+  const dialog = document.querySelector("#gallery-lightbox");
+  const viewerImage = dialog && dialog.querySelector(".gallery-lightbox__image");
+  const viewerFrame = dialog && dialog.querySelector(".gallery-lightbox__frame");
+  const viewerStatus = dialog && dialog.querySelector(".gallery-lightbox__status");
+  const closeButton = dialog && dialog.querySelector(".gallery-lightbox__close");
+  const previousButton = dialog && dialog.querySelector(".gallery-lightbox__navigation--previous");
+  const nextButton = dialog && dialog.querySelector(".gallery-lightbox__navigation--next");
+  const galleryImages = [...document.querySelectorAll(".gallery-card img[role='button']")];
+
+  if (!dialog || !viewerImage || typeof dialog.showModal !== "function" || !galleryImages.length) return;
+
+  const lockedBodyProperties = ["position", "top", "left", "right", "width", "overflow"];
+  let currentIndex = -1;
+  let opener = null;
+  let pageScrollY = 0;
+  let bodyStyleSnapshot = null;
+  let touchStart = null;
+
+  const preloadImage = (index) => {
+    const image = new Image();
+    image.decoding = "async";
+    image.src = galleryImages[index].src;
+  };
+
+  const showImage = (index) => {
+    currentIndex = (index + galleryImages.length) % galleryImages.length;
+    const selectedImage = galleryImages[currentIndex];
+    viewerImage.src = selectedImage.currentSrc || selectedImage.src;
+    viewerImage.alt = selectedImage.alt;
+    viewerStatus.textContent = `${currentIndex + 1} of ${galleryImages.length}: ${selectedImage.alt}`;
+    preloadImage((currentIndex + 1) % galleryImages.length);
+    preloadImage((currentIndex - 1 + galleryImages.length) % galleryImages.length);
+  };
+
+  const changeImage = (direction) => {
+    showImage(currentIndex + direction);
+  };
+
+  const restorePage = () => {
+    if (!bodyStyleSnapshot) return;
+    bodyStyleSnapshot.forEach(([property, value, priority]) => {
+      if (value) {
+        document.body.style.setProperty(property, value, priority);
+      } else {
+        document.body.style.removeProperty(property);
+      }
+    });
+    bodyStyleSnapshot = null;
+    document.body.classList.remove("gallery-lightbox-open");
+    window.scrollTo(0, pageScrollY);
+
+    if (opener && opener.isConnected) {
+      try {
+        opener.focus({ preventScroll: true });
+      } catch (error) {
+        opener.focus();
+      }
+    }
+
+    opener = null;
+    currentIndex = -1;
+  };
+
+  const openViewer = (index, trigger) => {
+    if (dialog.open) return;
+    opener = trigger;
+    pageScrollY = window.scrollY;
+    bodyStyleSnapshot = lockedBodyProperties.map((property) => [
+      property,
+      document.body.style.getPropertyValue(property),
+      document.body.style.getPropertyPriority(property)
+    ]);
+
+    document.body.classList.add("gallery-lightbox-open");
+    document.body.style.position = "fixed";
+    document.body.style.top = `-${pageScrollY}px`;
+    document.body.style.left = "0";
+    document.body.style.right = "0";
+    document.body.style.width = "100%";
+    document.body.style.overflow = "hidden";
+
+    showImage(index);
+    dialog.showModal();
+    closeButton.focus();
+    window.requestAnimationFrame(() => {
+      if (dialog.open) dialog.classList.add("is-visible");
+    });
+  };
+
+  galleryImages.forEach((image, index) => {
+    image.addEventListener("click", () => openViewer(index, image));
+    image.addEventListener("keydown", (event) => {
+      if (event.key !== "Enter" && event.key !== " ") return;
+      event.preventDefault();
+      openViewer(index, image);
+    });
+  });
+
+  closeButton.addEventListener("click", () => dialog.close());
+  previousButton.addEventListener("click", () => changeImage(-1));
+  nextButton.addEventListener("click", () => changeImage(1));
+
+  dialog.addEventListener("click", (event) => {
+    if (event.target === dialog || event.target === viewerFrame) dialog.close();
+  });
+
+  dialog.addEventListener("keydown", (event) => {
+    if (event.key === "ArrowLeft") {
+      event.preventDefault();
+      changeImage(-1);
+    } else if (event.key === "ArrowRight") {
+      event.preventDefault();
+      changeImage(1);
+    }
+  });
+
+  dialog.addEventListener("close", () => {
+    dialog.classList.remove("is-visible");
+    restorePage();
+  });
+
+  viewerImage.addEventListener("touchstart", (event) => {
+    if (event.touches.length === 1) {
+      touchStart = {
+        x: event.touches[0].clientX,
+        y: event.touches[0].clientY
+      };
+    }
+  }, { passive: true });
+
+  viewerImage.addEventListener("touchend", (event) => {
+    if (!touchStart || event.changedTouches.length !== 1) return;
+    const deltaX = event.changedTouches[0].clientX - touchStart.x;
+    const deltaY = event.changedTouches[0].clientY - touchStart.y;
+    touchStart = null;
+
+    if (Math.abs(deltaX) < 48 || Math.abs(deltaX) <= Math.abs(deltaY) * 1.25) return;
+    changeImage(deltaX < 0 ? 1 : -1);
+  }, { passive: true });
+
+  viewerImage.addEventListener("touchcancel", () => {
+    touchStart = null;
+  }, { passive: true });
+}
+
 let galleryParallaxFrame = 0;
 
 function updateGalleryParallax() {
@@ -1081,6 +1291,7 @@ function updateGalleryParallax() {
 createWeddingParticles();
 startWeddingCountdown();
 initializeWeddingReveals();
+initializeGalleryLightbox();
 window.addEventListener("scroll", updateGalleryParallax, { passive: true });
 window.addEventListener("resize", updateGalleryParallax, { passive: true });
 
@@ -1297,6 +1508,7 @@ function enableParallax() {
 createParticles();
 updatePlaneScale();
 applyLanguage(currentLanguage, false);
+updateVolumeControl();
 musicButton.setAttribute("aria-pressed", String(musicEnabled));
 musicButton.setAttribute(
   "aria-label",
