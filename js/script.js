@@ -249,13 +249,13 @@ route.progress.style.strokeDashoffset = String(route.pathLength);
 route.base.style.strokeDasharray = String(route.pathLength);
 route.base.style.strokeDashoffset = String(route.pathLength);
 
-let currentLanguage = getStoredValue(LANGUAGE_KEY) === "hi" ? "hi" : "en";
+let currentLanguage = getStoredValue(LANGUAGE_KEY) || "hi";
 let musicEnabled = getStoredValue(MUSIC_KEY) !== "off";
 const storedMusicVolume = getStoredValue(MUSIC_VOLUME_KEY);
 const savedMusicVolume = Number(storedMusicVolume);
 let musicVolume = Number.isFinite(savedMusicVolume) && storedMusicVolume !== null
-  ? Math.max(0, Math.min(100, savedMusicVolume))
-  : 39;
+  ? Math.max(0, Math.min(99, savedMusicVolume))
+  : 30;
 const audio = new Audio(`assets/music/${currentLanguage === "hi" ? "hindi" : "ab"}.mp3`);
 audio.preload = "auto";
 audio.loop = true;
